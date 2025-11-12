@@ -1,12 +1,15 @@
 
 const Param = PopupWrapper.ItemParams
 
+const _UID = "uid" + "://"
+const _UID_INVALID = _UID + "<invalid>"
+
 static func get_valid_items(script_editor) -> Dictionary:
 	var valid_items = {}
 	var path = _check_for_path(script_editor)
 	if path == "":
 		return valid_items
-	if path.begins_with("uid://"):
+	if path.begins_with(_UID):
 		valid_items["UID to Path"] = {Param.METADATA_KEY:{Param.PRIORITY:0}, Param.CALLABLE_KEY: _uid_to_path}
 		valid_items["Add #Path"] = {Param.METADATA_KEY:{Param.PRIORITY:0}, Param.CALLABLE_KEY: _uid_add_comment}
 	elif path.begins_with("res://"):
@@ -105,11 +108,11 @@ static func _check_for_path(se:CodeEdit):
 	return path
 
 static func path_to_uid(path:String):
-	if path.begins_with("uid://"):
+	if path.begins_with(_UID):
 		return path
 	return ResourceUID.id_to_text(ResourceLoader.get_resource_uid(path))
 
 static func uid_to_path(uid:String):
-	if not uid.begins_with("uid://"):
+	if not uid.begins_with(_UID):
 		return uid
 	return ResourceUID.get_id_path(ResourceUID.text_to_id(uid))
