@@ -10,11 +10,11 @@ static func get_valid_items(script_editor) -> Dictionary:
 	if path == "":
 		return valid_items
 	if path.begins_with(_UID):
-		valid_items["UID to Path"] = {Param.METADATA_KEY:{Param.PRIORITY:0}, Param.CALLABLE_KEY: _uid_to_path}
-		valid_items["Add #Path"] = {Param.METADATA_KEY:{Param.PRIORITY:0}, Param.CALLABLE_KEY: _uid_add_comment}
+		valid_items["UID to Path"] = {Param.METADATA:{Param.PRIORITY:0}, Param.CALLABLE: _uid_to_path}
+		valid_items["Add #Path"] = {Param.METADATA:{Param.PRIORITY:0}, Param.CALLABLE: _uid_add_comment}
 	elif path.begins_with("res://"):
-		valid_items["Path to UID"] = {Param.METADATA_KEY:{Param.PRIORITY:0}, Param.CALLABLE_KEY: _path_to_uid}
-		valid_items["Path to UID+#"] = {Param.METADATA_KEY:{Param.PRIORITY:0}, Param.CALLABLE_KEY: _path_to_uid_with_comment}
+		valid_items["Path to UID"] = {Param.METADATA:{Param.PRIORITY:0}, Param.CALLABLE: _path_to_uid}
+		valid_items["Path to UID+#"] = {Param.METADATA:{Param.PRIORITY:0}, Param.CALLABLE: _path_to_uid_with_comment}
 	
 	return valid_items
 

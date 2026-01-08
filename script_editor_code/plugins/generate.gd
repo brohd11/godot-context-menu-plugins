@@ -11,7 +11,7 @@ static func get_valid_items(script_editor:CodeEdit):
 		if _name == selected_text:
 			return {}
 	
-	return {"Generate/Func": {PopupWrapper.ItemParams.CALLABLE_KEY: _generate_func}}
+	return {"Generate/Func": {PopupWrapper.ItemParams.CALLABLE: _generate_func}}
 
 static func _generate_func(script_editor:CodeEdit):
 	

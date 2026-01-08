@@ -21,8 +21,8 @@ func _callback(script:Variant, popup_path:String) -> void:
 		script = load(script)
 	
 	var selected = menu_items.get(popup_path)
-	if Params.CALLABLE_KEY in selected:
-		var callable = selected.get(Params.CALLABLE_KEY)
+	if Params.CALLABLE in selected:
+		var callable = selected.get(Params.CALLABLE)
 		callable.call(script)
 	else:
 		print("Could not find callable: %s" % popup_path)

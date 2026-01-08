@@ -26,8 +26,8 @@ func _callback(nodes:Array, popup_path:String) -> void:
 			final_array.append(node)
 	
 	var selected = menu_items.get(popup_path)
-	if Params.CALLABLE_KEY in selected:
-		var callable = selected.get(Params.CALLABLE_KEY)
+	if Params.CALLABLE in selected:
+		var callable = selected.get(Params.CALLABLE)
 		callable.call(final_array)
 	else:
 		print("Could not find callable: %s" % popup_path)
