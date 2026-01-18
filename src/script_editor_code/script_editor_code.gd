@@ -5,8 +5,11 @@ const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCRIPT_EDITOR_CODE
 
 const Params = PopupWrapper.ItemParams
 
-const Generate = preload("res://addons/context_menu_plugins/script_editor_code/plugins/generate.gd")
-const PathUid = preload("res://addons/context_menu_plugins/script_editor_code/plugins/path_uid.gd")
+const Generate = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/generate.gd")
+const PathUid = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/path_uid.gd")
+const Snippets = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/snippets.gd")
+const Resolve = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/resolve.gd")
+const Strings = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/string.gd")
 
 var menu_items = {}
 
@@ -32,7 +35,10 @@ func _get_valid_items(script_editor:CodeEdit) -> Dictionary:
 	var valid_items = {}
 	var context_scripts = [
 		Generate,
-		PathUid
+		PathUid,
+		Snippets,
+		Resolve,
+		Strings
 	]
 	
 	for script in context_scripts:
