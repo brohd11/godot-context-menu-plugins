@@ -1,5 +1,6 @@
 class_name ContextMenuSingleton
-extends Singleton.Base
+extends SingletonBase
+const SingletonBase = Singleton.Base
 
 const Selection = ALibRuntime.NodeUtils.UCodeEdit.Selection
 
