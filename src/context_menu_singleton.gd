@@ -2,7 +2,7 @@ class_name ContextMenuSingleton
 extends SingletonBase
 const SingletonBase = Singleton.Base
 
-const Selection = ALibRuntime.NodeUtils.UCodeEdit.Selection
+const Selection = ALibRuntime.NodeUtils.NUCodeEdit.Selection
 
 const PE_STRIP_CAST_SCRIPT = preload("res://addons/context_menu_plugins/src/context_menu_singleton.gd")
 
