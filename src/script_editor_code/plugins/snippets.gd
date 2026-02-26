@@ -1,6 +1,6 @@
 
 const Param = PopupWrapper.ItemParams
-const Options = ALibRuntime.Popups.Options
+const Options = preload("res://addons/addon_lib/brohd/alib_runtime/popup_menu/popup_options.gd")
 
 const SNIPPETS = "Snippets"
 

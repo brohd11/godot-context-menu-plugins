@@ -2,8 +2,8 @@
 const Param = PopupWrapper.ItemParams
 const Options = preload("res://addons/addon_lib/brohd/alib_runtime/popup_menu/popup_options.gd")
 
-const URegex = preload("res://addons/addon_lib/brohd/alib_runtime/utils/src/u_regex.gd")
-const UString = ALibRuntime.Utils.UString
+const URegex = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_regex.gd")
+const UString = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_string.gd")
 
 static func get_valid_items(script_editor:CodeEdit) -> Dictionary:
 	var options = Options.new()

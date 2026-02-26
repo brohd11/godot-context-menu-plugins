@@ -2,7 +2,8 @@ class_name ContextMenuSingleton
 extends SingletonBase
 const SingletonBase = Singleton.Base
 
-const Selection = ALibRuntime.NodeUtils.NUCodeEdit.Selection
+const Selection = preload("res://addons/addon_lib/brohd/alib_runtime/node_utils/code_edit/selection.gd")
+const UString = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_string.gd")
 
 const PE_STRIP_CAST_SCRIPT = preload("res://addons/context_menu_plugins/src/context_menu_singleton.gd")
 
@@ -28,6 +29,9 @@ static func get_script_editor_selection(script_editor=null) -> Selection:
 	var ins = get_instance()
 	return ins._get_selection(script_editor)
 
+static func get_current_script():
+	return ScriptEditorRef.get_current_script()
+
 static func get_tokens(line):
 	var ins = get_instance()
 	return ins._get_tokens(line)
@@ -45,7 +49,7 @@ var _selection_cache:= {}
 func _get_tokens(line:String) -> Dictionary:
 	if _token_cache.has(line):
 		return _token_cache[line]
-	var tokens = ALibRuntime.Utils.UString.Token.tokenize_string(line)
+	var tokens = UString.Token.tokenize_string(line, true, true)
 	_token_cache[line] = tokens
 	_trim_cache()
 	return tokens

@@ -5,13 +5,13 @@ extends EditorPlugin
 var editor_plugin_manager: EditorPluginManager
 
 const PLUGINS = [
-	"res://addons/context_menu_plugins/src/2d_editor/2d_editor.gd",
-	"res://addons/context_menu_plugins/src/filesystem/filesystem.gd",
-	"res://addons/context_menu_plugins/src/filesystem_create/filesystem_create.gd",
-	"res://addons/context_menu_plugins/src/scene_tabs/scene_tabs.gd",
-	"res://addons/context_menu_plugins/src/scene_tree/scene_tree.gd",
-	"res://addons/context_menu_plugins/src/script_editor/script_editor.gd",
-	"res://addons/context_menu_plugins/src/script_editor_code/script_editor_code.gd",
+	preload("res://addons/context_menu_plugins/src/2d_editor/2d_editor.gd"),
+	preload("res://addons/context_menu_plugins/src/filesystem/filesystem.gd"),
+	preload("res://addons/context_menu_plugins/src/filesystem_create/filesystem_create.gd"),
+	preload("res://addons/context_menu_plugins/src/scene_tabs/scene_tabs.gd"),
+	preload("res://addons/context_menu_plugins/src/scene_tree/scene_tree.gd"),
+	preload("res://addons/context_menu_plugins/src/script_editor/script_editor.gd"),
+	preload("res://addons/context_menu_plugins/src/script_editor_code/script_editor_code.gd"),
 ]
 
 func _get_plugin_name() -> String:

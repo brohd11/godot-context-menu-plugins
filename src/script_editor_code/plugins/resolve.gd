@@ -1,13 +1,19 @@
 const Param = PopupWrapper.ItemParams
 const Options = preload("res://addons/addon_lib/brohd/alib_runtime/popup_menu/popup_options.gd")
 
-const UString = ALibRuntime.Utils.UString
-const UFile = ALibRuntime.Utils.UFile
-const UClassDetail = ALibEditor.Utils.UClassDetail
-const UGDScript = ALibEditor.Utils.UGDScript
+const UString = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_string.gd")
+const UFile = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_file.gd")
+const UClassDetail = preload("res://addons/addon_lib/brohd/alib_editor/utils/src/u_class_detail.gd")
+const UGDScript = preload("res://addons/addon_lib/brohd/alib_editor/utils/src/u_gd_script.gd")
 
 const USE_SIMPLE_TOKENS = false
 const MAX_LINES = 500
+
+enum AliasMode {
+	NONE,
+	SCRIPT,
+	DEEP
+}
 
 static func get_valid_items(script_editor:CodeEdit) -> Dictionary:
 	var sel = ContextMenuSingleton.get_script_editor_selection(script_editor)
@@ -18,7 +24,9 @@ static func get_valid_items(script_editor:CodeEdit) -> Dictionary:
 	var lines = line_data.values()
 	var options = Options.new()
 	if _has_global(script_editor, lines):
-		options.add_option("Resolve/Global", _resolve_global.bind(line_data))
+		options.add_option("Resolve/Class/Find Const", _resolve_class.bind(line_data, AliasMode.SCRIPT))
+		options.add_option("Resolve/Class/To Preload", _resolve_class.bind(line_data, AliasMode.NONE))
+		options.add_option("Resolve/Class/Search For Const", _resolve_class.bind(line_data, AliasMode.DEEP))
 	
 	if _has_const(script_editor, lines):
 		options.add_option("Resolve/Const", _resolve_const.bind(line_data))
@@ -26,7 +34,7 @@ static func get_valid_items(script_editor:CodeEdit) -> Dictionary:
 	return options.get_options()
 
 
-static func _has_const(script_editor:CodeEdit, lines:Array):
+static func _has_const(_script_editor:CodeEdit, lines:Array):
 	for line in lines:
 		var stripped = line.strip_edges()
 		if not stripped.begins_with("const"):
@@ -39,7 +47,7 @@ static func _has_const(script_editor:CodeEdit, lines:Array):
 		return true
 	return false
 
-static func _has_global(script_editor:CodeEdit, lines:Array):
+static func _has_global(_script_editor:CodeEdit, lines:Array):
 	for line in lines:
 		if USE_SIMPLE_TOKENS:
 			var words = UString.Token.strip_symbols(line)
@@ -48,14 +56,17 @@ static func _has_global(script_editor:CodeEdit, lines:Array):
 					continue
 				return true
 		else:
+			var current_script = ContextMenuSingleton.get_current_script()
+			var script_preloads = UClassDetail.script_get_preloads(current_script)
 			var code = line.get_slice("#", 0)
 			var tokens = ContextMenuSingleton.get_tokens(code)
 			for tok in tokens.tokens:
 				var front = UString.get_member_access_front(tok)
-				if UClassDetail.get_global_class_path(front) == "":
+				if UClassDetail.get_global_class_path(front) == "" and not front in script_preloads:
 					continue
 				return true
 	return false
+
 
 static func _resolve_const(script_editor:CodeEdit, line_data):
 	for line_number in line_data.keys():
@@ -76,7 +87,7 @@ static func _resolve_const(script_editor:CodeEdit, line_data):
 		script_editor.set_line(line_number, new_line)
 
 
-static func _resolve_global(script_editor:CodeEdit, line_data:Dictionary):
+static func _resolve_class(script_editor:CodeEdit, line_data:Dictionary, alias_mode:AliasMode):
 	var do_action = false
 	for line_number in line_data.keys():
 		var line = line_data[line_number]
@@ -88,13 +99,68 @@ static func _resolve_global(script_editor:CodeEdit, line_data:Dictionary):
 			code = line.substr(0, comment_idx)
 			comment = line.substr(comment_idx)
 		
+		var current_line_const:String = ""
+		var const_data = UString.get_const_name_and_type_in_line(code.strip_edges())
+		if const_data != null:
+			current_line_const = const_data[0]
+		
+		if current_line_const != "": #^c if is const, sanitize
+			code = code.replace( "const " + current_line_const, "__PLACEHOLDER__")
+		
 		var tokens = ContextMenuSingleton.get_tokens(code)
-		var line_check = UGDScript.resolve_global_script(code, tokens)
-		if line_check != "" and line_check != code:
-			if not do_action:
-				do_action = true
-				script_editor.start_action(TextEdit.ACTION_TYPING)
-			line = line_check + comment
+		var current_script = ContextMenuSingleton.get_current_script()
+		var script_preloads = UClassDetail.script_get_preloads(current_script)
+		var preload_scripts = script_preloads.values()
+		var global_in_line = UGDScript.get_scripts_in_line(current_script, code, tokens)
+		for tok in global_in_line.keys():
+			var new_line = code
+			var new_path:String = ""
+			var suffix:String = ""
+			
+			if alias_mode != AliasMode.NONE:
+				var script_data = UGDScript.get_access_path_scripts(current_script, tok)
+				var script_paths = script_data.keys()
+				script_paths.reverse()
+				for script_path in script_paths:
+					var script = load(script_path)
+					if script in preload_scripts:
+						var const_name = script_preloads.find_key(script)
+						if const_name == null: continue
+						if const_name == current_line_const: # if trying to resolve this constant and script matches, skip to next part for alias
+							#break # break will stop
+							continue
+						new_path = const_name
+						suffix = script_data[script_path].get("suffix", "")
+						break
+					else: # check if the script is nested in somewhere in the current script. This could be problematic.
+						if alias_mode == AliasMode.SCRIPT:
+							continue
+						var alias = UClassDetail.script_get_member_by_value(current_script, script, true)
+						if alias != null:
+							new_path = alias
+							suffix = script_data[script_path].get("suffix", "")
+							break
+			
+			var data = global_in_line[tok]
+			if new_path == "":
+				new_path = data.get("preload_path") # this includes the suffix. If context can be included, choose this or string path?
+			
+			if suffix != "":
+				new_path += "." + suffix
+			
+			new_line = new_line.replace(tok, new_path)
+			if new_line != code:
+				if not do_action:
+					do_action = true
+					script_editor.start_action(TextEdit.ACTION_TYPING)
+				code = new_line
+		
+		# tokens done
+		if current_line_const != "":
+			code = code.replace("__PLACEHOLDER__", "const " + current_line_const)
+		
+		if do_action:
+			line = code + comment
 			script_editor.set_line(line_number, line)
 	
 	if do_action:
