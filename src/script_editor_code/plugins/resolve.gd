@@ -24,12 +24,12 @@ static func get_valid_items(script_editor:CodeEdit) -> Dictionary:
 	var lines = line_data.values()
 	var options = Options.new()
 	if _has_global(script_editor, lines):
-		options.add_option("Resolve/Class/Find Const", _resolve_class.bind(line_data, AliasMode.SCRIPT))
-		options.add_option("Resolve/Class/To Preload", _resolve_class.bind(line_data, AliasMode.NONE))
-		options.add_option("Resolve/Class/Search For Const", _resolve_class.bind(line_data, AliasMode.DEEP))
+		options.add_option("Resolve/Find Const", _resolve_class.bind(line_data, AliasMode.SCRIPT))
+		options.add_option("Resolve/To Preload", _resolve_class.bind(line_data, AliasMode.NONE))
+		options.add_option("Resolve/Search For Const", _resolve_class.bind(line_data, AliasMode.DEEP))
 	
 	if _has_const(script_editor, lines):
-		options.add_option("Resolve/Const", _resolve_const.bind(line_data))
+		options.add_option("Resolve/Const to Value", _resolve_const.bind(line_data))
 	
 	return options.get_options()
 

@@ -10,6 +10,7 @@ const PathUid = preload("res://addons/context_menu_plugins/src/script_editor_cod
 const Snippets = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/snippets.gd")
 const Resolve = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/resolve.gd")
 const Strings = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/string.gd")
+const Colors = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/colors.gd")
 
 var menu_items = {}
 
@@ -38,7 +39,8 @@ func _get_valid_items(script_editor:CodeEdit) -> Dictionary:
 		PathUid,
 		Snippets,
 		Resolve,
-		Strings
+		Strings,
+		Colors
 	]
 	
 	for script in context_scripts:
