@@ -23,12 +23,15 @@ static func get_valid_items(script_editor:CodeEdit) -> Dictionary:
 	
 	var lines = line_data.values()
 	var options = Options.new()
-	if _has_global(script_editor, lines):
-		options.add_option("Resolve/Find Const", _resolve_class.bind(line_data, AliasMode.SCRIPT))
+	var has_global = _has_global(script_editor, lines)
+	if has_global:
+		options.add_option("Resolve/Find Const in Script", _resolve_class.bind(line_data, AliasMode.SCRIPT))
 		options.add_option("Resolve/To Preload", _resolve_class.bind(line_data, AliasMode.NONE))
-		options.add_option("Resolve/Search For Const", _resolve_class.bind(line_data, AliasMode.DEEP))
+		options.add_option("Resolve/Search Classes For Const", _resolve_class.bind(line_data, AliasMode.DEEP))
 	
 	if _has_const(script_editor, lines):
+		if has_global:
+			options.add_separator("Const", "Resolve")
 		options.add_option("Resolve/Const to Value", _resolve_const.bind(line_data))
 	
 	return options.get_options()
@@ -42,8 +45,8 @@ static func _has_const(_script_editor:CodeEdit, lines:Array):
 		var const_data = UString.get_const_name_and_type_in_line(stripped)
 		if const_data == null:
 			continue
-		if UFile.file_exists(const_data[1]):
-			continue
+		#if UFile.file_exists(const_data[1]):
+			#continue
 		return true
 	return false
 
@@ -78,13 +81,30 @@ static func _resolve_const(script_editor:CodeEdit, line_data):
 		if const_data == null:
 			continue
 		var type_path = const_data[1]
-		if UFile.file_exists(type_path):
-			continue
-		var value_string = _get_const_value_string(type_path)
-		if value_string == "":
-			continue
-		var new_line = line.replace(type_path, value_string)
-		script_editor.set_line(line_number, new_line)
+		if not UFile.file_exists(type_path):
+			var value_string = _get_const_value_string(type_path)
+			if value_string is String:
+				if value_string == "":
+					continue
+				var new_line = line.replace(type_path, value_string)
+				script_editor.set_line(line_number, new_line)
+		elif type_path.ends_with(".gd"):
+			var script = load(type_path)
+			print(script)
+			var code_lines = script.source_code.split("\n")
+			script_editor.start_action(TextEdit.ACTION_TYPING)
+			script_editor.set_line(line_number, "")
+			script_editor.insert_line_at(script_editor.get_line_count() - 1, "")
+			script_editor.insert_line_at(script_editor.get_line_count() - 1, "# resolved const -> class")
+			script_editor.insert_line_at(script_editor.get_line_count() - 1, "")
+			script_editor.insert_line_at(script_editor.get_line_count() - 1, "class %s:" % const_data[0])
+			var has_valid_code = false
+			for i in range(code_lines.size()):
+				var code_line = code_lines[i]
+				if not has_valid_code and UString.strip_comment(code_line).strip_edges() != "":
+					has_valid_code = true
+				script_editor.insert_line_at(script_editor.get_line_count() - 1, "\t" + code_line)
+			script_editor.end_action()
 
 
 static func _resolve_class(script_editor:CodeEdit, line_data:Dictionary, alias_mode:AliasMode):
@@ -173,7 +193,8 @@ static func _get_const_value_string(member_access_path:String):
 	if value == null:
 		return ""
 	if value is GDScript:
-		return UGDScript.resolve_global_script(member_access_path)
+		return value
+		#return UGDScript.resolve_global_script(member_access_path)
 	if value is String:
 		return '"%s"' % value
 	return str(value)
