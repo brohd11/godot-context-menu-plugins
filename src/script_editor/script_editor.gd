@@ -9,6 +9,9 @@ var menu_items = {}
 
 func _popup_menu(paths: PackedStringArray) -> void:
 	menu_items.clear()
+	if paths.is_empty():
+		#print(paths)
+		return
 	var script_path:String = paths[0]
 	menu_items = _get_valid_items(script_path)
 	if menu_items.is_empty():

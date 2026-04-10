@@ -54,11 +54,17 @@ static func get_snippets():
 	
 	if empty_line or stripped.begins_with(selected):
 		_add_snippet_entry(snippets, _get_menu_path("Drop Data"), _DROP_DATA % [drop_data_str, drop_data_str, drop_data_str])
-	
+	var tf_name = "t"
 	var icon_name = "Get Editor Icon"
 	if selected != "":
+		tf_name = selected
 		icon_name = "Get Editor Icon: %s" % selected
 	_add_snippet_entry(snippets, _get_menu_path(icon_name), _ICON_STRING % selected)
+	
+	if stripped == "":
+		var tf_string = "var %s = ALibRuntime.Utils.UProfile.TimeFunction.new()" % tf_name
+		_add_snippet_entry(snippets, _get_menu_path("Time/TimeFunction"), tf_string)
+	
 	
 	var show_icons = false
 	var icon_callable = null
@@ -123,7 +129,7 @@ static func replace_icon(script_editor:CodeEdit, line:int, replace_with):
 		script_editor.set_line(line, new_line)
 		break
 
-const _ICON_STRING = 'EditorInterface.get_editor_theme().get_icon("%s", "EditorIcons")'
+const _ICON_STRING = 'EditorInterface.get_editor_theme().get_icon(&"%s", &"EditorIcons")'
 
 const _DROP_DATA = \
 "func %s_can_drop_data(at_position: Vector2, data: Variant) -> bool:
