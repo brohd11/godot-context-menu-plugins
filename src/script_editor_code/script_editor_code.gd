@@ -24,12 +24,13 @@ func _popup_menu(paths: PackedStringArray) -> void:
 
 
 func _callback(script_editor:CodeEdit, popup_path:String) -> void:
-	var selected = menu_items.get(popup_path)
+	var selected = menu_items.get(popup_path, {})
 	if Params.CALLABLE in selected:
 		var callable = selected.get(Params.CALLABLE)
 		callable.call(script_editor)
 	else:
-		print("Could not find callable: %s" % popup_path)
+		#print("Could not find callable: %s" % popup_path)
+		pass # this could be null if multiple signals hooked up
 
 
 func _get_valid_items(script_editor:CodeEdit) -> Dictionary:
