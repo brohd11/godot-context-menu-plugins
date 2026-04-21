@@ -5,12 +5,12 @@ const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCRIPT_EDITOR_CODE
 
 const Params = PopupWrapper.ItemParams
 
-const Generate = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/generate.gd")
-const PathUid = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/path_uid.gd")
-const Snippets = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/snippets.gd")
-const Resolve = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/resolve.gd")
-const Strings = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/string.gd")
-const Colors = preload("res://addons/context_menu_plugins/src/script_editor_code/plugins/colors.gd")
+const Generate = preload("res://addons/context_menu_plugins/src/static/script_editor_code/plugins/generate.gd")
+const PathUid = preload("res://addons/context_menu_plugins/src/static/script_editor_code/plugins/path_uid.gd")
+const Snippets = preload("res://addons/context_menu_plugins/src/static/script_editor_code/plugins/snippets.gd")
+const Resolve = preload("res://addons/context_menu_plugins/src/static/script_editor_code/plugins/resolve.gd")
+const Strings = preload("res://addons/context_menu_plugins/src/static/script_editor_code/plugins/string.gd")
+const Colors = preload("res://addons/context_menu_plugins/src/static/script_editor_code/plugins/colors.gd")
 
 var menu_items = {}
 
