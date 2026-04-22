@@ -5,12 +5,12 @@ const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCRIPT_EDITOR_CODE
 
 const Params = PopupWrapper.ItemParams
 
-const Generate = preload("res://addons/context_menu_plugins/src/static/script_editor_code/plugins/generate.gd")
-const PathUid = preload("res://addons/context_menu_plugins/src/static/script_editor_code/plugins/path_uid.gd")
-const Snippets = preload("res://addons/context_menu_plugins/src/static/script_editor_code/plugins/snippets.gd")
-const Resolve = preload("res://addons/context_menu_plugins/src/static/script_editor_code/plugins/resolve.gd")
-const Strings = preload("res://addons/context_menu_plugins/src/static/script_editor_code/plugins/string.gd")
-const Colors = preload("res://addons/context_menu_plugins/src/static/script_editor_code/plugins/colors.gd")
+const Generate = preload("uid://ctkgimab2nciy") # generate.gd
+const PathUid = preload("uid://duajinoatt0af") # path_uid.gd
+const Snippets = preload("uid://d0bj4y16jdp24") # snippets.gd
+const Resolve = preload("uid://bg41435ppjo5j") # resolve.gd
+const Strings = preload("uid://d27gcyq5k0p0k") # string.gd
+const Colors = preload("uid://jgeu27xj8ewy") # colors.gd
 
 var menu_items = {}
 

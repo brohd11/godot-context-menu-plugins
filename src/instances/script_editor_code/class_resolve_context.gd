@@ -38,9 +38,15 @@ func _notification(what: int) -> void:
 			code_completion.clean_up()
 
 
-func _syntax_callable(_script_editor:CodeEdit, current_line_text:String, _line_idx:int, comment_tag_idx:int):
+func _syntax_callable(_script_editor:CodeEdit, current_line_text:String, line_idx:int, comment_tag_idx:int):
 	var current_script = ScriptEditorRef.get_current_script()
 	if not current_script:
+		return {}
+	
+	var parser = EditorGDScriptParser.get_parser(current_script.resource_path)
+	var current_class = parser.get_class_at_line(line_idx)
+	var current_class_obj = parser.get_class_object(current_class)
+	if not is_instance_valid(current_class_obj):
 		return {}
 	
 	var hl_info = {}
@@ -55,7 +61,7 @@ func _syntax_callable(_script_editor:CodeEdit, current_line_text:String, _line_i
 	
 	var class_start_idx = class_path_data.get(Keys.START_IDX)
 	var class_path = class_path_data.get(Keys.TEXT)
-	hl_info.merge(HLInfo.check_const_path(class_path, current_script, class_start_idx))
+	hl_info.merge(HLInfo.check_const_path(class_path, current_class_obj.get_script_class_path(), class_start_idx))
 	return hl_info
 
 
