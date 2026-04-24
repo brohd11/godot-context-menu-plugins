@@ -148,11 +148,16 @@ static func color_string_to_color(color_string:String):
 			return color
 	else:
 		color_string = color_string.trim_prefix("(").trim_suffix(")")
-		var color_nums = color_string.split_floats(",")
-		return _color_nums_to_color(color_nums)
+		if color_string.contains(","):
+			var color_nums = color_string.split_floats(",")
+			return _color_nums_to_color(color_nums)
+		elif color_string.strip_edges().is_empty():
+			return Color.BLACK
 
 
 static func _color_nums_to_color(color_nums:Array):
+	if color_nums.is_empty():
+		return Color.BLACK
 	if color_nums.size() == 3:
 		return Color(color_nums[0], color_nums[1], color_nums[2])
 	elif color_nums.size() == 4:
