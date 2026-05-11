@@ -176,8 +176,8 @@ func _add_tag(script_editor:CodeEdit, line_data:Dictionary, uid:bool):
 		var const_info = GDScriptParse.get_var_or_const_info(code_stripped, false)
 		if const_info == null:
 			continue
-		var const_name = const_info[0]
-		var const_dec_text = const_info[1]
+		var const_name = const_info[0] # name
+		var const_dec_text = const_info[2] # assignment
 		var resolved_val = current_parser.resolve_expression_to_type(const_name, line_idx)
 		if not GDScriptParse.is_absolute_path(resolved_val):
 			continue
