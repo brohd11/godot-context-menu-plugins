@@ -1,6 +1,6 @@
 class_name ContextMenuSingleton
 extends SingletonBase
-const SingletonBase = Singleton.Base
+const SingletonBase = Singletons.Base
 
 const Selection = preload("res://addons/addon_lib/brohd/alib_runtime/node_utils/code_edit/selection.gd")
 const UString = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_string.gd")

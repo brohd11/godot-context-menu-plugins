@@ -2,7 +2,7 @@
 const Param = PopupWrapper.ItemParams
 const Options = preload("res://addons/addon_lib/brohd/alib_runtime/popup_menu/popup_options.gd")
 
-const EditorGDScriptParser = preload("uid://t2dewmuth0sy") #! resolve ALibEditor.Singletons.EditorGDScriptParser
+const EditorGDScriptParser = preload("uid://t2dewmuth0sy") #! resolve ALibEditor.Singleton.EditorGDScriptParser
 const GDScriptParser = EditorGDScriptParser.GDScriptParser
 const VarInsertType = GDScriptParser.TypeLookup.VarInsertType
 
