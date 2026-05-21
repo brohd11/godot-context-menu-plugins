@@ -5,7 +5,7 @@ const UString = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_strin
 const GDScriptParse = UString.GDScriptParse
 const UFile = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_file.gd")
 const UClassDetail = preload("res://addons/addon_lib/brohd/alib_editor/utils/src/u_class_detail.gd")
-const UGDScript = preload("res://addons/addon_lib/brohd/alib_editor/utils/src/u_gd_script.gd")
+const UGDScript = preload("res://addons/addon_lib/brohd/alib_editor/utils/src/u_gdscript.gd")
 
 const USE_SIMPLE_TOKENS = false
 const MAX_LINES = 500
