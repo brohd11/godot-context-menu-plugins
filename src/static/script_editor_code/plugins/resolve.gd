@@ -10,6 +10,8 @@ const UGDScript = preload("res://addons/addon_lib/brohd/alib_editor/utils/src/u_
 const USE_SIMPLE_TOKENS = false
 const MAX_LINES = 500
 
+const PRIORITY = 25
+
 enum AliasMode {
 	NONE,
 	SCRIPT,
@@ -26,14 +28,14 @@ static func get_valid_items(script_editor:CodeEdit) -> Dictionary:
 	var options = Options.new()
 	var has_global = _has_global(script_editor, lines)
 	if has_global:
-		options.add_option("Resolve/Find Const in Script", _resolve_class.bind(line_data, AliasMode.SCRIPT))
-		options.add_option("Resolve/To Preload", _resolve_class.bind(line_data, AliasMode.NONE))
-		options.add_option("Resolve/Search Classes For Const", _resolve_class.bind(line_data, AliasMode.DEEP))
+		options.add_option("Resolve/Find Const in Script", _resolve_class.bind(line_data, AliasMode.SCRIPT), null, {Param.PRIORITY: PRIORITY})
+		options.add_option("Resolve/To Preload", _resolve_class.bind(line_data, AliasMode.NONE), null, {Param.PRIORITY: PRIORITY})
+		options.add_option("Resolve/Search Classes For Const", _resolve_class.bind(line_data, AliasMode.DEEP), null, {Param.PRIORITY: PRIORITY})
 	
 	if _has_const(script_editor, lines):
 		if has_global:
-			options.add_separator("Const", "Resolve")
-		options.add_option("Resolve/Const to Value", _resolve_const.bind(line_data))
+			options.add_separator("Const", "Resolve", PRIORITY + 1)
+		options.add_option("Resolve/Const to Value", _resolve_const.bind(line_data), null, {Param.PRIORITY: PRIORITY + 2})
 	
 	return options.get_options()
 

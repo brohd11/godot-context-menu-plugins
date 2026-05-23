@@ -9,6 +9,8 @@ const UID_COMMENT = "File Path/Add #script.gd"
 const PATH_TO_UID = "File Path/Path to UID"
 const PATH_TO_UID_COM = "File Path/Path to UID + #"
 
+const STD_META = {Param.PRIORITY: 30}
+
 enum PathType {
 	NONE,
 	PATH,
@@ -28,16 +30,16 @@ static func get_valid_items(script_editor) -> Dictionary:
 	
 	var options = Options.new()
 	if path_type == PathType.BOTH or path_type == PathType.UID:
-		options.add_option(UID_TO_PATH, _uid_to_path.bind(line_data), null, {Param.PRIORITY:0})
-		options.add_option(UID_COMMENT, _add_comments.bind(line_data), null, {Param.PRIORITY:0})
+		options.add_option(UID_TO_PATH, _uid_to_path.bind(line_data), null, STD_META)
+		options.add_option(UID_COMMENT, _add_comments.bind(line_data), null, STD_META)
 	elif path_type == PathType.BOTH or path_type == PathType.PATH:
-		options.add_option(PATH_TO_UID, _path_to_uid.bind(line_data), null, {Param.PRIORITY:0})
-		options.add_option(PATH_TO_UID_COM, _path_to_uid.bind(line_data, true), null, {Param.PRIORITY:0})
+		options.add_option(PATH_TO_UID, _path_to_uid.bind(line_data), null, STD_META)
+		options.add_option(PATH_TO_UID_COM, _path_to_uid.bind(line_data, true), null, STD_META)
 	
 	return options.get_options()
 
 
-static func _check_for_paths(se:CodeEdit, line_data:Dictionary) -> PathType:
+static func _check_for_paths(_se:CodeEdit, line_data:Dictionary) -> PathType:
 	var has_path = false
 	var has_uid = false
 	for line in line_data.values():

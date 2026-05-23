@@ -11,7 +11,6 @@ const Snippets = preload("uid://d0bj4y16jdp24") # snippets.gd
 const Resolve = preload("uid://bg41435ppjo5j") # resolve.gd
 const Strings = preload("uid://d27gcyq5k0p0k") # string.gd
 const Colors = preload("uid://jgeu27xj8ewy") # colors.gd
-const VarInfer = preload("uid://br3etys80biyd") # var_infer.gd
 
 var menu_items = {}
 
@@ -25,7 +24,7 @@ func _popup_menu(paths: PackedStringArray) -> void:
 
 
 func _callback(script_editor:CodeEdit, popup_path:String) -> void:
-	var selected = menu_items.get(popup_path, {})
+	var selected:Dictionary = menu_items.get(popup_path, {})
 	if Params.CALLABLE in selected:
 		var callable = selected.get(Params.CALLABLE) as Callable
 		callable.call(script_editor)
@@ -35,15 +34,14 @@ func _callback(script_editor:CodeEdit, popup_path:String) -> void:
 
 
 func _get_valid_items(script_editor:CodeEdit) -> Dictionary:
-	var valid_items = {}
-	var context_scripts = [
+	var valid_items:Dictionary = {}
+	var context_scripts:Array = [
 		Generate,
 		PathUid,
 		Snippets,
 		Resolve,
 		Strings,
 		Colors,
-		VarInfer
 	]
 	
 	for script in context_scripts:
