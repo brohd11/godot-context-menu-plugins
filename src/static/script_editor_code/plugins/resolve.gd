@@ -78,12 +78,13 @@ static func _resolve_const(script_editor:CodeEdit, line_data):
 	for line_number in line_data.keys():
 		var line = line_data[line_number]
 		var stripped = line.strip_edges()
+		stripped = UString.strip_comment(stripped)
 		if not stripped.begins_with("const"):
 			continue
 		var const_data = GDScriptParse.get_var_or_const_info(stripped)
 		if const_data == null:
 			continue
-		var type_path = const_data[1]
+		var type_path = const_data[2]
 		if not UFile.file_exists(type_path):
 			var value_string = _get_const_value_string(type_path)
 			if value_string is String:
@@ -93,21 +94,44 @@ static func _resolve_const(script_editor:CodeEdit, line_data):
 				script_editor.set_line(line_number, new_line)
 		elif type_path.ends_with(".gd"):
 			var script = load(type_path)
-			print(script)
+			
 			var code_lines = script.source_code.split("\n")
 			script_editor.start_action(TextEdit.ACTION_TYPING)
-			script_editor.set_line(line_number, "")
-			script_editor.insert_line_at(script_editor.get_line_count() - 1, "")
-			script_editor.insert_line_at(script_editor.get_line_count() - 1, "# resolved const -> class")
-			script_editor.insert_line_at(script_editor.get_line_count() - 1, "")
-			script_editor.insert_line_at(script_editor.get_line_count() - 1, "class %s:" % const_data[0])
+			script_editor.insert_line_at(line_number, "# resolved const -> class")
+			line_number += 1
+			script_editor.set_line(line_number, "#" + line)
+			#script_editor.insert_line_at(script_editor.get_line_count() - 1, "")
+			line_number += 1
+			#script_editor.insert_line_at(line, "")
+			script_editor.insert_line_at(line_number, "class %s:" % const_data[0])
+			line_number += 1
 			var has_valid_code = false
 			for i in range(code_lines.size()):
 				var code_line = code_lines[i]
 				if not has_valid_code and UString.strip_comment(code_line).strip_edges() != "":
 					has_valid_code = true
-				script_editor.insert_line_at(script_editor.get_line_count() - 1, "\t" + code_line)
+				script_editor.insert_line_at(line_number, "\t" + code_line)
+				line_number += 1
 			script_editor.end_action()
+			
+			if line_data.size() > 1:
+				print("Can only resolve one class at a time.")
+			return
+			
+			#var code_lines = script.source_code.split("\n")
+			#script_editor.start_action(TextEdit.ACTION_TYPING)
+			#script_editor.set_line(line_number, "#" + line)
+			##script_editor.insert_line_at(script_editor.get_line_count() - 1, "")
+			#script_editor.insert_line_at(script_editor.get_line_count() - 1, "# resolved const -> class")
+			##script_editor.insert_line_at(script_editor.get_line_count() - 1, "")
+			#script_editor.insert_line_at(script_editor.get_line_count() - 1, "class %s:" % const_data[0])
+			#var has_valid_code = false
+			#for i in range(code_lines.size()):
+				#var code_line = code_lines[i]
+				#if not has_valid_code and UString.strip_comment(code_line).strip_edges() != "":
+					#has_valid_code = true
+				#script_editor.insert_line_at(script_editor.get_line_count() - 1, "\t" + code_line)
+			#script_editor.end_action()
 
 
 static func _resolve_class(script_editor:CodeEdit, line_data:Dictionary, alias_mode:AliasMode):
