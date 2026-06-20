@@ -46,6 +46,8 @@ func _syntax_callable(_script_editor:CodeEdit, current_line_text:String, line_id
 		return {}
 	
 	var parser:EditorGDScriptParser.GDScriptParser = EditorGDScriptParser.get_parser(current_script.resource_path)
+	if not is_instance_valid(parser):
+		return {}
 	var current_class:String = parser.get_class_at_line(line_idx)
 	var current_class_obj:Variant = parser.get_class_object(current_class)
 	if not is_instance_valid(current_class_obj):
