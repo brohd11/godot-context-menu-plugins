@@ -56,10 +56,13 @@ static func get_snippets():
 		_add_snippet_entry(snippets, _get_menu_path("Drop Data"), _DROP_DATA % [drop_data_str, drop_data_str, drop_data_str])
 	var tf_name = "t"
 	var icon_name = "Get Editor Icon"
-	if selected != "":
+	if selected == "":
+		_add_snippet_entry(snippets, _get_menu_path(icon_name), _ICON_STRING % selected)
+	elif selected.is_valid_ascii_identifier():
 		tf_name = selected
 		icon_name = "Get Editor Icon: %s" % selected
-	_add_snippet_entry(snippets, _get_menu_path(icon_name), _ICON_STRING % selected)
+		_add_snippet_entry(snippets, _get_menu_path(icon_name), _ICON_STRING % selected)
+	
 	
 	if stripped == "":
 		var tf_string = "var %s = ALibRuntime.Utils.UProfile.TimeFunction.new()" % tf_name
