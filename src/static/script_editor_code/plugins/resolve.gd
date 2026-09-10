@@ -3,7 +3,7 @@ const Options = preload("res://addons/addon_lib/brohd/alib_runtime/popup_menu/po
 
 const UString = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_string.gd")
 const GDScriptParse = UString.GDScriptParse
-const UFile = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_file.gd")
+const UFile = preload("uid://bl33psa06nv1e") #! resolve ALibRuntime.Utils.UFile.Methods
 const UClassDetail = preload("res://addons/addon_lib/brohd/alib_editor/utils/src/u_class_detail.gd")
 const UGDScript = preload("res://addons/addon_lib/brohd/alib_editor/utils/src/u_gdscript.gd")
 
