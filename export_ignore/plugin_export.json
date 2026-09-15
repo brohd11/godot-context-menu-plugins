@@ -9,7 +9,8 @@
 				"file_extensions": [],
 				"files": []
 			},
-			"export_folder": "context-menu-plugins{{version=context_menu_plugins}}/context_menu_plugins",
+			"export_name": "context-menu-plugins{{version=context_menu_plugins}}",
+			"export_folder": "addons/context_menu_plugins",
 			"other_transfers": [],
 			"parser_overide_settings": {
 				"parse_cs": {
