@@ -2,7 +2,7 @@ const Param = PopupWrapper.ItemParams
 const Options = preload("res://addons/addon_lib/brohd/alib_runtime/popup_menu/popup_options.gd")
 
 const UString = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_string.gd")
-const GDScriptParse = UString.GDScriptParse
+const MemberParse = preload("uid://ccgs5uvjcchb1") #! resolve GDScriptParser.MemberParse
 const UFile = preload("uid://bl33psa06nv1e") #! resolve ALibRuntime.Utils.UFile.Methods
 const UClassDetail = preload("res://addons/addon_lib/brohd/alib_editor/utils/src/u_class_detail.gd")
 const UGDScript = preload("res://addons/addon_lib/brohd/alib_editor/utils/src/u_gdscript.gd")
@@ -45,7 +45,7 @@ static func _has_const(_script_editor:CodeEdit, lines:Array):
 		var stripped = line.strip_edges()
 		if not stripped.begins_with("const"):
 			continue
-		var const_data = GDScriptParse.get_var_or_const_info(stripped)
+		var const_data = MemberParse.get_var_or_const_info(stripped)
 		if const_data == null:
 			continue
 		#if UFile.file_exists(const_data[1]):
@@ -81,7 +81,7 @@ static func _resolve_const(script_editor:CodeEdit, line_data):
 		stripped = UString.strip_comment(stripped)
 		if not stripped.begins_with("const"):
 			continue
-		var const_data = GDScriptParse.get_var_or_const_info(stripped)
+		var const_data = MemberParse.get_var_or_const_info(stripped)
 		if const_data == null:
 			continue
 		var type_path = const_data[2]
@@ -147,7 +147,7 @@ static func _resolve_class(script_editor:CodeEdit, line_data:Dictionary, alias_m
 			comment = line.substr(comment_idx)
 		
 		var current_line_const:String = ""
-		var const_data = GDScriptParse.get_var_or_const_info(code.strip_edges())
+		var const_data = MemberParse.get_var_or_const_info(code.strip_edges())
 		if const_data != null:
 			current_line_const = const_data[0]
 		

@@ -4,7 +4,7 @@ const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCRIPT_EDITOR_CODE
 
 const EditorGDScriptParser = preload("uid://t2dewmuth0sy") #! resolve ALibEditor.Singleton.EditorGDScriptParser
 const UString = preload("uid://cwootkivqiwq1") #! resolve ALibRuntime.Utils.UString
-const GDScriptParse = UString.GDScriptParse
+const MemberParse = preload("uid://ccgs5uvjcchb1") #! resolve GDScriptParser.MemberParse
 const UFile = preload("uid://bl33psa06nv1e") #! resolve ALibRuntime.Utils.UFile.Methods
 const UGDScript = preload("uid://dpa8eyss8m0xx") #! resolve ALibEditor.Utils.UGDScript
 const Options = preload("uid://c61qxuau2v0pb") #! resolve ALibRuntime.Popups.Options
@@ -54,7 +54,7 @@ func _syntax_callable(_script_editor:CodeEdit, current_line_text:String, line_id
 	if not current_script:
 		return {}
 	
-	var parser:EditorGDScriptParser.GDScriptParser = EditorGDScriptParser.get_parser(current_script.resource_path)
+	var parser:GDScriptParser = EditorGDScriptParser.get_parser(current_script.resource_path)
 	if not is_instance_valid(parser):
 		return {}
 	var current_class:String = parser.get_class_at_line(line_idx)
@@ -122,7 +122,7 @@ func _popup_menu(paths: PackedStringArray) -> void:
 		
 		var code_stripped:String = code.strip_edges()
 		if code_stripped.begins_with("const"):
-			var const_info:Variant = GDScriptParse.get_var_or_const_info(code_stripped, false)
+			var const_info:Variant = MemberParse.get_var_or_const_info(code_stripped, false)
 			if const_info != null:
 				var const_val:String = const_info[2]
 				if not const_val.begins_with("preload"):
@@ -168,7 +168,7 @@ func _callback(script_editor:CodeEdit, option_path:String, line_data:Dictionary)
 
 
 func _resolve_tag(script_editor:CodeEdit, line_data:Dictionary, uid:bool) -> void:
-	var current_parser:EditorGDScriptParser.GDScriptParser = EditorGDScriptParser.get_parser()
+	var current_parser:GDScriptParser = EditorGDScriptParser.get_parser()
 	var action_started:bool = false
 	var string_parse:StringParse = StringParse.new(script_editor)
 	for line_idx:int in line_data.keys():
@@ -189,7 +189,7 @@ func _resolve_tag(script_editor:CodeEdit, line_data:Dictionary, uid:bool) -> voi
 		
 		var class_path:String = class_path_data.get(Keys.TEXT)
 		var resolved_class_path:String = current_parser.resolve_expression_to_type(class_path, line_idx)
-		if not GDScriptParse.is_absolute_path(resolved_class_path):
+		if not MemberParse.is_absolute_path(resolved_class_path):
 			continue
 		
 		var preload_str:String = _get_preload_string(resolved_class_path, uid)
@@ -207,7 +207,7 @@ func _resolve_tag(script_editor:CodeEdit, line_data:Dictionary, uid:bool) -> voi
 
 
 func _add_tag(script_editor:CodeEdit, line_data:Dictionary, uid:bool) -> void:
-	var current_parser:EditorGDScriptParser.GDScriptParser = EditorGDScriptParser.get_parser()
+	var current_parser:GDScriptParser = EditorGDScriptParser.get_parser()
 	var string_parse:StringParse = StringParse.new(script_editor)
 	var action_started:bool = false
 	for line_idx:int in line_data.keys():
@@ -220,13 +220,13 @@ func _add_tag(script_editor:CodeEdit, line_data:Dictionary, uid:bool) -> void:
 		var indent_str:String = code.substr(0, code.find("const "))
 		var code_stripped:String = code.strip_edges()
 		
-		var const_info:Variant = GDScriptParse.get_var_or_const_info(code_stripped, false)
+		var const_info:Variant = MemberParse.get_var_or_const_info(code_stripped, false)
 		if const_info == null:
 			continue
 		var const_name:String = const_info[0] # name
 		var const_dec_text:String = const_info[2] # assignment
 		var resolved_val:String = current_parser.resolve_expression_to_type(const_name, line_idx)
-		if not GDScriptParse.is_absolute_path(resolved_val):
+		if not MemberParse.is_absolute_path(resolved_val):
 			continue
 		
 		var preload_str:String = _get_preload_string(resolved_val, uid)
@@ -254,12 +254,12 @@ func _resolve_extends_tag(script_editor:CodeEdit, line_data:Dictionary) -> void:
 	var extends_data:Dictionary = Utils.get_extends_data(line_text_data.get("code", ""))
 	if extends_data.is_empty():
 		return
-	var current_parser:EditorGDScriptParser.GDScriptParser = EditorGDScriptParser.get_parser()
+	var current_parser:GDScriptParser = EditorGDScriptParser.get_parser()
 	if not is_instance_valid(current_parser):
 		return
 	var class_path:String = class_path_data.get(Keys.TEXT)
 	var resolved_class_path:String = current_parser.resolve_expression_to_type(class_path, line_idx)
-	if not GDScriptParse.is_absolute_path(resolved_class_path):
+	if not MemberParse.is_absolute_path(resolved_class_path):
 		return
 
 	var declaration:String = extends_data.get(Keys.DECLARATION)
@@ -282,12 +282,12 @@ func _add_extends_tag(script_editor:CodeEdit, line_data:Dictionary) -> void:
 	var extends_data:Dictionary = Utils.get_extends_data(line_text_data.get("code", ""))
 	if extends_data.is_empty():
 		return
-	var current_parser:EditorGDScriptParser.GDScriptParser = EditorGDScriptParser.get_parser()
+	var current_parser:GDScriptParser = EditorGDScriptParser.get_parser()
 	if not is_instance_valid(current_parser):
 		return
 	var class_path:String = extends_data.get(Keys.TEXT)
 	var resolved_class_path:String = current_parser.resolve_expression_to_type(class_path, line_idx)
-	if not GDScriptParse.is_absolute_path(resolved_class_path):
+	if not MemberParse.is_absolute_path(resolved_class_path):
 		return
 
 	var declaration:String = extends_data.get(Keys.DECLARATION)
