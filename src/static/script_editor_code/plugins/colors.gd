@@ -2,8 +2,8 @@ extends RefCounted
 
 const PopupHelper = UtilR.Nodes.Popups.PathHelper
 const Param = PopupHelper.ParamKeys
-const Options = preload("res://addons/addon_lib/brohd/alib_runtime/popup_menu/popup_options.gd")
-const UString = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_string.gd")
+const Options = preload("res://addons/_lib/brohd/alib_runtime/popup_menu/popup_options.gd")
+const UString = preload("res://addons/_lib/brohd/alib_runtime/utils/u_string.gd")
 
 
 const CONVERT_TO_HTML = "Color/To HTML"

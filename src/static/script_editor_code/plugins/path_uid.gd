@@ -1,8 +1,8 @@
 
 const PopupHelper = UtilR.Nodes.Popups.PathHelper
 const Param = PopupHelper.ParamKeys
-const UString = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_string.gd")
-const Options = preload("res://addons/addon_lib/brohd/alib_runtime/popup_menu/popup_options.gd")
+const UString = preload("res://addons/_lib/brohd/alib_runtime/utils/u_string.gd")
+const Options = preload("res://addons/_lib/brohd/alib_runtime/popup_menu/popup_options.gd")
 const UFile = preload("uid://bl33psa06nv1e") #! resolve ALibRuntime.Utils.UFile.Methods
 
 const UID_TO_PATH = "File Path/UID to Path"

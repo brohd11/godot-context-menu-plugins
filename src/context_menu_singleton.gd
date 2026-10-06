@@ -1,8 +1,8 @@
 class_name ContextMenuSingleton
-extends "res://addons/addon_lib/singleton/singleton_base.gd" #! ext Singletons.Base
+extends "res://addons/_lib/singleton/singleton_base.gd" #! ext Singletons.Base
 
-const Selection = preload("res://addons/addon_lib/brohd/alib_runtime/node_utils/code_edit/selection.gd")
-const UString = preload("res://addons/addon_lib/brohd/alib_runtime/utils/u_string.gd")
+const Selection = preload("res://addons/_lib/brohd/alib_runtime/node_utils/code_edit/selection.gd")
+const UString = preload("res://addons/_lib/brohd/alib_runtime/utils/u_string.gd")
 
 const PE_STRIP_CAST_SCRIPT = preload("res://addons/context_menu_plugins/src/context_menu_singleton.gd")
 
