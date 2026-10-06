@@ -1,5 +1,6 @@
 
-const Param = PopupWrapper.ItemParams
+const PopupHelper = UtilR.Nodes.Popups.PathHelper
+const Param = PopupHelper.ParamKeys
 const Options = preload("res://addons/addon_lib/brohd/alib_runtime/popup_menu/popup_options.gd")
 
 const SNIPPETS = "Snippets"

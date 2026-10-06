@@ -1,4 +1,6 @@
 
+const PopupHelper = UtilR.Nodes.Popups.PathHelper
+
 static func get_valid_items(script_editor:CodeEdit):
 	var selected_text = script_editor.get_selected_text()
 	if not selected_text.is_valid_ascii_identifier():
@@ -11,7 +13,7 @@ static func get_valid_items(script_editor:CodeEdit):
 		if _name == selected_text:
 			return {}
 	
-	return {"Generate/Func": {PopupWrapper.ItemParams.CALLABLE: _generate_func}}
+	return {"Generate/Func": {PopupHelper.ParamKeys.CALLABLE: _generate_func}}
 
 static func _generate_func(script_editor:CodeEdit):
 	

@@ -2,6 +2,8 @@ extends EditorContextMenuPlugin
 
 const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCRIPT_EDITOR_CODE
 
+const PopupHelper = UtilR.Nodes.Popups.PathHelper
+
 const EditorGDScriptParser = preload("uid://t2dewmuth0sy") #! resolve ALibEditor.Singleton.EditorGDScriptParser
 const UString = preload("uid://cwootkivqiwq1") #! resolve ALibRuntime.Utils.UString
 const MemberParse = preload("uid://ccgs5uvjcchb1") #! resolve GDScriptParser.MemberParse
@@ -27,7 +29,7 @@ const EXT_POPUP_MENU = "Extends/"
 const RESOLVE_EXT = EXT_POPUP_MENU + "Resolve"
 const RESOLVE_EXT_AND_TAG = EXT_POPUP_MENU + "Resolve and Tag"
 
-const STD_META = {PopupWrapper.ItemParams.PRIORITY: 15}
+const STD_META = {PopupHelper.ParamKeys.PRIORITY: 15}
 
 var code_completion:EditorCodeCompletion
 
@@ -153,7 +155,7 @@ func _popup_menu(paths: PackedStringArray) -> void:
 	
 	var final_options:Dictionary = options.get_options()
 	if not final_options.is_empty():
-		PopupWrapper.create_context_plugin_items(self, script_editor, final_options, _callback.bind(line_data))
+		PopupWrapper.ContextPlugin.create_items(self, script_editor, final_options, _callback.bind(line_data))
 
 
 func _callback(script_editor:CodeEdit, option_path:String, line_data:Dictionary) -> void:

@@ -3,7 +3,8 @@ extends EditorContextMenuPlugin
 
 const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_FILESYSTEM
 
-const Params = PopupWrapper.ItemParams
+const PopupHelper = UtilR.Nodes.Popups.PathHelper
+const Params = PopupHelper.ParamKeys
 
 var menu_items = {}
 
@@ -14,7 +15,7 @@ func _popup_menu(paths: PackedStringArray) -> void:
 	menu_items = _get_valid_items(selected_files)
 	if menu_items.is_empty():
 		return
-	PopupWrapper.create_context_plugin_items(self, selected_files, menu_items, _callback)
+	PopupWrapper.ContextPlugin.create_items(self, selected_files, menu_items, _callback)
 
 
 func _callback(selected_files:Array, popup_path:String) -> void:

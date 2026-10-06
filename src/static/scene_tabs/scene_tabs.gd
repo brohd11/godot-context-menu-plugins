@@ -3,7 +3,8 @@ extends EditorContextMenuPlugin
 
 const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCENE_TABS
 
-const Params = PopupWrapper.ItemParams
+const PopupHelper = UtilR.Nodes.Popups.PathHelper
+const Params = PopupHelper.ParamKeys
 
 var menu_items = {}
 
@@ -19,7 +20,7 @@ func _popup_menu(paths: PackedStringArray) -> void:
 	if not scene_paths_array.is_empty():
 		scene_path = scene_paths_array[0]
 	
-	PopupWrapper.create_context_plugin_items(self, scene_path, menu_items, _callback)
+	PopupWrapper.ContextPlugin.create_items(self, scene_path, menu_items, _callback)
 
 
 func _callback(scene_path, popup_path:String) -> void:

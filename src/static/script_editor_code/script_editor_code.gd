@@ -3,7 +3,8 @@ extends EditorContextMenuPlugin
 
 const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCRIPT_EDITOR_CODE
 
-const Params = PopupWrapper.ItemParams
+const PopupHelper = UtilR.Nodes.Popups.PathHelper
+const Params = PopupHelper.ParamKeys
 
 const Generate = preload("uid://ctkgimab2nciy") # generate.gd
 const PathUid = preload("uid://duajinoatt0af") # path_uid.gd
@@ -20,7 +21,7 @@ func _popup_menu(paths: PackedStringArray) -> void:
 	menu_items = _get_valid_items(script_edit)
 	if menu_items.is_empty():
 		return
-	PopupWrapper.create_context_plugin_items(self, script_edit, menu_items, _callback)
+	PopupWrapper.ContextPlugin.create_items(self, script_edit, menu_items, _callback)
 
 
 func _callback(script_editor:CodeEdit, popup_path:String) -> void:
