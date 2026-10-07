@@ -3,7 +3,7 @@ extends EditorContextMenuPlugin
 
 const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_2D_EDITOR
 
-const PopupHelper = UtilR.Nodes.Popups.PathHelper
+const PopupHelper = UtilR.Nodes.PopupMenus.PathHelper
 const Params = PopupHelper.ParamKeys
 
 var menu_items = {}

@@ -3,7 +3,7 @@ extends EditorContextMenuPlugin
 
 const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCRIPT_EDITOR_CODE
 
-const PopupHelper = UtilR.Nodes.Popups.PathHelper
+const PopupHelper = UtilR.Nodes.PopupMenus.PathHelper
 const Params = PopupHelper.ParamKeys
 
 const Generate = preload("uid://ctkgimab2nciy") # generate.gd

@@ -1,5 +1,5 @@
 
-const PopupHelper = UtilR.Nodes.Popups.PathHelper
+const PopupHelper = UtilR.Nodes.PopupMenus.PathHelper
 
 static func get_valid_items(script_editor:CodeEdit):
 	var selected_text = script_editor.get_selected_text()
