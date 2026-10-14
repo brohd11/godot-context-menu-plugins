@@ -48,6 +48,6 @@
 		}
 	},
 	"plugin_folder": "ContextMenuPlugins{{version=context_menu_plugins}}",
-	"post_script": "res://addons/context_menu_plugins/export_ignore/pre_post_export.gd",
-	"pre_script": "res://addons/context_menu_plugins/export_ignore/pre_post_export.gd"
+	"post_script": "",
+	"pre_script": ""
 }

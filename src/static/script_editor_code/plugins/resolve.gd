@@ -2,11 +2,11 @@ const PopupHelper = UtilR.Nodes.PopupMenus.PathHelper
 const Param = PopupHelper.ParamKeys
 const Options = preload("uid://dxdxq2n3imf4q") #! resolve UtilR.Nodes.PopupMenus.Options
 
-const UString = preload("res://addons/_lib/brohd/alib_runtime/utils/u_string.gd")
+const UString = preload("res://addons/_lib/brohd/src/alib_runtime/utils/u_string.gd")
 const MemberParse = preload("uid://ccgs5uvjcchb1") #! resolve GDScriptParser.MemberParse
 const UFile = preload("uid://bl33psa06nv1e") #! resolve ALibRuntime.Utils.UFile.Methods
-const UClassDetail = preload("res://addons/_lib/brohd/alib_editor/utils/src/u_class_detail.gd")
-const UGDScript = preload("res://addons/_lib/brohd/alib_editor/utils/src/u_gdscript.gd")
+const UClassDetail = preload("res://addons/_lib/brohd/src/alib_editor/utils/src/u_class_detail.gd")
+const UGDScript = preload("res://addons/_lib/brohd/src/alib_editor/utils/src/u_gdscript.gd")
 
 const USE_SIMPLE_TOKENS = false
 const MAX_LINES = 500
