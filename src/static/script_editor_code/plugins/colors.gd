@@ -1,10 +1,12 @@
 extends RefCounted
 
-const PopupHelper = UtilR.Nodes.PopupMenus.PathHelper
-const Param = PopupHelper.ParamKeys
-const Options = preload("uid://dxdxq2n3imf4q") #! resolve UtilR.Nodes.PopupMenus.Options
-const UString = preload("res://addons/_lib/brohd/src/alib_runtime/utils/u_string.gd")
+const UtilsRemote = preload("res://addons/context_menu_plugins/src/utils_remote.gd")
+const PopupHelper = UtilsRemote.PopupHelper
+const Param = UtilsRemote.PopupParam
+const Options = UtilsRemote.Options
 
+const UString = UtilsRemote.UString
+const Token = UtilsRemote.Token
 
 const CONVERT_TO_HTML = "Color/To HTML"
 const CONVERT_TO_COLOR = "Color/To Color"
@@ -95,7 +97,7 @@ static func get_colors_in_lines(line_data:Dictionary):
 		var line = line_data[line_number]
 		var in_color:=false
 		var color_string = ""
-		var tokens = UString.Token.tokenize_string(line)
+		var tokens = Token.tokenize_string(line)
 		for tok:String in tokens.tokens:
 			var is_string = (tok.begins_with('"') or tok.begins_with("'"))
 			if is_string:

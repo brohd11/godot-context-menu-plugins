@@ -1,12 +1,15 @@
-const PopupHelper = UtilR.Nodes.PopupMenus.PathHelper
-const Param = PopupHelper.ParamKeys
-const Options = preload("uid://dxdxq2n3imf4q") #! resolve UtilR.Nodes.PopupMenus.Options
 
-const UString = preload("res://addons/_lib/brohd/src/alib_runtime/utils/u_string.gd")
-const MemberParse = preload("uid://ccgs5uvjcchb1") #! resolve GDScriptParser.MemberParse
-const UFile = preload("uid://bl33psa06nv1e") #! resolve ALibRuntime.Utils.UFile.Methods
-const UClassDetail = preload("res://addons/_lib/brohd/src/alib_editor/utils/src/u_class_detail.gd")
-const UGDScript = preload("res://addons/_lib/brohd/src/alib_editor/utils/src/u_gdscript.gd")
+const UtilsRemote = preload("res://addons/context_menu_plugins/src/utils_remote.gd")
+const PopupHelper = UtilsRemote.PopupHelper
+const Param = UtilsRemote.PopupParam
+const Options = UtilsRemote.Options
+
+const UString = UtilsRemote.UString
+const Token = UtilsRemote.Token
+const MemberParse = UtilsRemote.MemberParse
+const UFile = UtilsRemote.UFile
+const UClassDetail = UtilsRemote.UClassDetail
+const UGDScript = UtilsRemote.UGDScript
 
 const USE_SIMPLE_TOKENS = false
 const MAX_LINES = 500
@@ -57,7 +60,7 @@ static func _has_const(_script_editor:CodeEdit, lines:Array):
 static func _has_global(_script_editor:CodeEdit, lines:Array):
 	for line in lines:
 		if USE_SIMPLE_TOKENS:
-			var words = UString.Token.strip_symbols(line)
+			var words = Token.strip_symbols(line)
 			for word in words:
 				if UClassDetail.get_global_class_path(word) == "":
 					continue

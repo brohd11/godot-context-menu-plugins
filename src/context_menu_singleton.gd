@@ -1,8 +1,9 @@
 class_name ContextMenuSingleton
 extends "res://addons/_lib/singleton/src/singleton_base.gd" #! ext Singletons.Base
 
-const Selection = preload("res://addons/_lib/brohd/src/alib_runtime/node_utils/code_edit/selection.gd")
-const UString = preload("res://addons/_lib/brohd/src/alib_runtime/utils/u_string.gd")
+const Selection = preload("uid://de5q4pmhswbhb") #! resolve UtilR.Nodes.CodeEdits.Selection
+const UString = preload("uid://dce8d0wuh35gs") #! resolve UtilR.Strings.UString
+const Token = preload("uid://g53o13r3v1j0") #! resolve UtilR.Strings.Token
 
 const PE_STRIP_CAST_SCRIPT = preload("res://addons/context_menu_plugins/src/context_menu_singleton.gd")
 
@@ -48,7 +49,7 @@ var _selection_cache:= {}
 func _get_tokens(line:String) -> Dictionary:
 	if _token_cache.has(line):
 		return _token_cache[line]
-	var tokens = UString.Token.tokenize_string(line, true, true)
+	var tokens = Token.tokenize_string(line, true, true)
 	_token_cache[line] = tokens
 	_trim_cache()
 	return tokens
