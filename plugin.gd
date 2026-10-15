@@ -2,7 +2,7 @@
 @tool
 extends EditorPlugin
 
-var editor_plugin_manager: EditorPluginManager
+var editor_plugin_manager: PluginManager.Editor
 
 const PLUGINS = [
 	# src/static
@@ -30,7 +30,7 @@ func _exit_tree() -> void:
 
 
 func _add_plugins() -> void:
-	editor_plugin_manager = EditorPluginManager.new(self)
+	editor_plugin_manager = PluginManager.Editor.new(self)
 	
 	var plugins = PLUGINS
 	editor_plugin_manager.context_menu_plugin_paths = plugins
