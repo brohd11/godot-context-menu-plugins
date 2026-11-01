@@ -1,5 +1,4 @@
-#! remote
-extends EditorContextMenuPlugin
+extends "res://addons/_lib/popup_wrapper/src/context_menu.gd" #! ext PopupWrapper.ContextMenu
 
 const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCRIPT_EDITOR
 
@@ -8,21 +7,19 @@ const Params = PopupHelper.ParamKeys
 
 var menu_items = {}
 
-func _popup_menu(paths: PackedStringArray) -> void:
+func _get_menu_options(data) -> void:
 	menu_items.clear()
-	if paths.is_empty():
-		#print(paths)
+	if PopupWrapper.Slots.selected_resource(data) == null: # docs pages have no resource
 		return
-	var script_path:String = paths[0]
+	var script_path:String = PopupWrapper.Slots.path(data)
 	menu_items = _get_valid_items(script_path)
 	if menu_items.is_empty():
 		return
-	PopupWrapper.ContextPlugin.create_items(self, script_path, menu_items, _callback)
+	PopupWrapper.ContextPlugin.create_items(self, data, menu_items, _callback)
 
 
-func _callback(script:Variant, popup_path:String) -> void:
-	if script is String: # for script editor, convert path to script
-		script = load(script)
+func _callback(data, popup_path:String) -> void:
+	var script = PopupWrapper.Slots.selected_resource(data)
 	
 	var selected = menu_items.get(popup_path)
 	if Params.CALLABLE in selected:

@@ -1,4 +1,4 @@
-extends EditorContextMenuPlugin
+extends "res://addons/_lib/popup_wrapper/src/context_menu.gd" #! ext PopupWrapper.ContextMenu
 
 const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCRIPT_EDITOR_CODE
 
@@ -85,8 +85,8 @@ func _syntax_callable(_script_editor:CodeEdit, current_line_text:String, line_id
 	return hl_info
 
 
-func _popup_menu(paths: PackedStringArray) -> void:
-	var script_editor:CodeEdit = Engine.get_main_loop().root.get_node(paths[0]);
+func _get_menu_options(data) -> void:
+	var script_editor:CodeEdit = PopupWrapper.Slots.code_edit(data)
 	
 	var sel:ContextMenuSingleton.Selection = ContextMenuSingleton.get_script_editor_selection(script_editor)
 	var line_data:Dictionary = sel.get_line_data()
@@ -155,10 +155,11 @@ func _popup_menu(paths: PackedStringArray) -> void:
 	
 	var final_options:Dictionary = options.get_options()
 	if not final_options.is_empty():
-		PopupWrapper.ContextPlugin.create_items(self, script_editor, final_options, _callback.bind(line_data))
+		PopupWrapper.ContextPlugin.create_items(self, data, final_options, _callback.bind(line_data))
 
 
-func _callback(script_editor:CodeEdit, option_path:String, line_data:Dictionary) -> void:
+func _callback(data, option_path:String, line_data:Dictionary) -> void:
+	var script_editor:CodeEdit = PopupWrapper.Slots.code_edit(data)
 	if option_path == (RESOLVE_EXT):
 		_resolve_extends_tag(script_editor, line_data)
 	elif option_path == (RESOLVE_EXT_AND_TAG):

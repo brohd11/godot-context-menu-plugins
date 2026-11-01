@@ -1,5 +1,4 @@
-#! remote
-extends EditorContextMenuPlugin
+extends "res://addons/_lib/popup_wrapper/src/context_menu.gd" #! ext PopupWrapper.ContextMenu
 
 const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_FILESYSTEM
 
@@ -8,17 +7,18 @@ const Params = PopupHelper.ParamKeys
 
 var menu_items = {}
 
-func _popup_menu(paths: PackedStringArray) -> void:
+func _get_menu_options(data) -> void:
 	menu_items.clear()
-	var selected_files:Array = paths
+	var selected_files:Array = Array(PopupWrapper.Slots.selected_files(data))
 	
 	menu_items = _get_valid_items(selected_files)
 	if menu_items.is_empty():
 		return
-	PopupWrapper.ContextPlugin.create_items(self, selected_files, menu_items, _callback)
+	PopupWrapper.ContextPlugin.create_items(self, data, menu_items, _callback)
 
 
-func _callback(selected_files:Array, popup_path:String) -> void:
+func _callback(data, popup_path:String) -> void:
+	var selected_files:Array = Array(PopupWrapper.Slots.selected_files(data))
 	var selected = menu_items.get(popup_path)
 	if Params.CALLABLE in selected:
 		var callable = selected.get(Params.CALLABLE)

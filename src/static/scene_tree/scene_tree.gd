@@ -1,5 +1,4 @@
-#! remote
-extends EditorContextMenuPlugin
+extends "res://addons/_lib/popup_wrapper/src/context_menu.gd" #! ext PopupWrapper.ContextMenu
 
 const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCENE_TREE
 
@@ -8,16 +7,17 @@ const Params = PopupHelper.ParamKeys
 
 var menu_items = {}
 
-func _popup_menu(paths: PackedStringArray) -> void:
+func _get_menu_options(data) -> void:
 	menu_items.clear()
-	var node_paths:Array = paths
+	var node_paths:Array = Array(PopupWrapper.Slots.selected_node_paths(data))
 	menu_items = _get_valid_items(node_paths)
 	if menu_items.is_empty():
 		return
-	PopupWrapper.ContextPlugin.create_items(self, node_paths, menu_items, _callback)
+	PopupWrapper.ContextPlugin.create_items(self, data, menu_items, _callback)
 
 
-func _callback(nodes:Array, popup_path:String) -> void:
+func _callback(data, popup_path:String) -> void:
+	var nodes:Array = PopupWrapper.Slots.selected_nodes(data)
 	var final_array = []
 	for node in nodes:
 		if node is String:

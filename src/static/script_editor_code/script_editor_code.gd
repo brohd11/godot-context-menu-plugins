@@ -1,5 +1,4 @@
-#! remote
-extends EditorContextMenuPlugin
+extends "res://addons/_lib/popup_wrapper/src/context_menu.gd" #! ext PopupWrapper.ContextMenu
 
 const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCRIPT_EDITOR_CODE
 
@@ -15,16 +14,17 @@ const Colors = preload("uid://jgeu27xj8ewy") # colors.gd
 
 var menu_items = {}
 
-func _popup_menu(paths: PackedStringArray) -> void:
+func _get_menu_options(data) -> void:
 	menu_items.clear()
-	var script_edit:CodeEdit = Engine.get_main_loop().root.get_node(paths[0]);
+	var script_edit:CodeEdit = PopupWrapper.Slots.code_edit(data)
 	menu_items = _get_valid_items(script_edit)
 	if menu_items.is_empty():
 		return
-	PopupWrapper.ContextPlugin.create_items(self, script_edit, menu_items, _callback)
+	PopupWrapper.ContextPlugin.create_items(self, data, menu_items, _callback)
 
 
-func _callback(script_editor:CodeEdit, popup_path:String) -> void:
+func _callback(data, popup_path:String) -> void:
+	var script_editor:CodeEdit = PopupWrapper.Slots.code_edit(data)
 	var selected:Dictionary = menu_items.get(popup_path, {})
 	if Params.CALLABLE in selected:
 		var callable = selected.get(Params.CALLABLE) as Callable
