@@ -1,4 +1,3 @@
-#! remote
 @tool
 extends EditorPlugin
 
