@@ -66,7 +66,7 @@ static func get_snippets():
 	
 	
 	if stripped == "":
-		var tf_string = "var %s = ALibRuntime.Utils.UProfile.TimeFunction.new()" % tf_name
+		var tf_string = "var %s = UtilR.Profile.TimeFunction.new()" % tf_name
 		_add_snippet_entry(snippets, _get_menu_path("Time/TimeFunction"), tf_string)
 	
 	

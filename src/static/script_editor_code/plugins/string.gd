@@ -3,8 +3,8 @@ const PopupHelper = UtilR.Nodes.PopupMenus.PathHelper
 const Param = PopupHelper.ParamKeys
 const Options = preload("uid://dxdxq2n3imf4q") #! resolve UtilR.Nodes.PopupMenus.Options
 
-const URegex = preload("res://addons/_lib/brohd/src/alib_runtime/utils/u_regex.gd")
-const UString = preload("res://addons/_lib/brohd/src/alib_runtime/utils/u_string.gd")
+const URegex = preload("uid://d0rbf4as6kpns") #! resolve UtilR.Strings.URegex
+const UString = preload("uid://dce8d0wuh35gs") #! resolve UtilR.Strings.UString
 
 static func get_valid_items(script_editor:CodeEdit) -> Dictionary:
 	var options = Options.new()

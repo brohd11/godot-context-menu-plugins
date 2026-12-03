@@ -5,13 +5,11 @@ const SLOT = EditorContextMenuPlugin.CONTEXT_SLOT_SCRIPT_EDITOR_CODE
 const PopupHelper = UtilR.Nodes.PopupMenus.PathHelper
 
 const EditorGDScriptParser = preload("uid://t2dewmuth0sy") #! resolve EditorParser.EditorGDScriptParser
-const UString = preload("uid://cwootkivqiwq1") #! resolve ALibRuntime.Utils.UString
+const UString = preload("uid://dce8d0wuh35gs") #! resolve UtilR.Strings.UString
 const MemberParse = preload("uid://ccgs5uvjcchb1") #! resolve GDScriptParser.MemberParse
-const UFile = preload("uid://bl33psa06nv1e") #! resolve ALibRuntime.Utils.UFile.Methods
-const UGDScript = preload("uid://dpa8eyss8m0xx") #! resolve ALibEditor.Utils.UGDScript
+const UFile = preload("uid://bqfy5cvhth0m1") #! resolve UtilR.Files.UFile
 const Options = preload("uid://dxdxq2n3imf4q") #! resolve UtilR.Nodes.PopupMenus.Options
-const NUCodeEdit = preload("uid://ionhj6gs6txf") #! resolve ALibRuntime.NodeUtils.NUCodeEdit
-const StringParse = preload("uid://dy6347rrua78w") #! resolve NUCodeEdit.StringParse
+const StringParse = preload("res://addons/context_menu_plugins/src/util/string_parse.gd")
 const HLInfo = preload("uid://cfbf3hc1q2j3f") #! resolve SyntaxPlusSingleton.HLInfo
 
 const PREFIX = "#!"
